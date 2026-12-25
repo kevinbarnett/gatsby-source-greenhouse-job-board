@@ -200,6 +200,7 @@ const linksQuery = `{
     nodes {
       gh_Id
       title
+      first_published(formatString: "YYYY-MM-DD")
       updated_at(formatString: "YYYY-MM-DD")
       location { name }
       questions { required label description fields { name type } }
@@ -311,8 +312,9 @@ test('a site can query offices, departments and jobs, and how they link up', asy
 
   assert.deepEqual(linksOf(data), boardLinks)
 
-  const { updated_at, location, questions, metadata } = data.allGreenhouseJob.nodes.find(job => job.gh_Id === 100)
-  assert.deepEqual({ updated_at, location, questions, metadata }, {
+  const { first_published, updated_at, location, questions, metadata } = data.allGreenhouseJob.nodes.find(job => job.gh_Id === 100)
+  assert.deepEqual({ first_published, updated_at, location, questions, metadata }, {
+    first_published: '2026-09-01',
     updated_at: '2026-10-01',
     location: { name: 'Remote' },
     // no question of the board has a description

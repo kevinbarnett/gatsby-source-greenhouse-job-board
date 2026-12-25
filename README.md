@@ -94,6 +94,9 @@ types and properties available.
 Jobs are linked to their `departments` and `offices`, which are lists, following the format of the API.
 A job without a department or office has `null` for `departments` or `offices`.
 
+For a “Posted on” date, use `first_published`. A later edit can change
+`updated_at` without changing when the job first appeared.
+
 ```graphql
 {
   allGreenhouseJob {
@@ -104,6 +107,7 @@ A job without a department or office has `null` for `departments` or `offices`.
         title
         absolute_url
         content
+        first_published(formatString: "ddd, MMMM Do, YYYY")
         updated_at(formatString: "ddd, MMMM Do, YYYY")
         questions {
           description
